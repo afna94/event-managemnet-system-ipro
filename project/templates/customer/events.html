@@ -1,0 +1,40 @@
+{% extends "base/customer-base.html" %} {% block container %} {% load static %}
+
+
+{% include 'includes/customer-nav.html' %}
+
+<section class="px-5 sm:px-10 py-14 sm:py-30">
+    <h1 class="text-center text-[32px] font-extrabold">ALL EVENTS</h1>
+    <div class="w-[140px] pt-3 border-b-2 m-auto border-gray-700 mb-10 sm:mb-14"></div>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+        {% for program in events %}
+        <li class="bg-gray-200 shadow-md rounded-xl p-3 sm:p-5">
+            <img src="{{program.image.url}}" alt="image" class="w-full rounded-lg">
+            <h3 class="my-3 text-center text-[16px] font-bold text-gray-800">{{program.name}}</h3>
+            <h3 class="my-3 text-center text-red-500 text-[16px] font-bold">DATE: {{program.program_date}}</h3>
+            <h3 class="my-3 text-center text-red-500 text-[14px] font-bold">TIME: {{program.program_time}}</h3>
+            <h3 class="my-3 text-center text-red-500 text-[14px] font-bold">EXPIRY: {{program.end_date}}</h3>
+            <h3 class="my-3 text-center text-green-700 text-[16px] font-bold">Location: {{program.location}}</h3>
+            <p class="my-3 text-center text-[12px] font-semibold text-gray-400">
+                {{program.description}}
+            </p>
+            <div class="text-center">
+                <a href="{{program.file.url}}" class="bg-red-500 py-2 px-4 rounded-2xl text-white font-semibold text-[12px]">BROCHURE</a>
+            </div>
+            <h3 class="my-3 text-center text-[18px] font-bold text-gray-800">Amount: ₹ {{program.price}}</h3>
+            <h3 class="my-3 text-center text-red-500 text-[12px] font-bold">{{program.qty}} tickets left!</h3>
+            <div class="text-center">
+                <a href="{% url 'customer:book' id=program.id %}" class="bg-red-500 py-2 px-4 rounded-2xl text-white font-semibold text-[12px]">BOOK NOW</a>
+            </div>
+        </li>
+        {% endfor %}
+        
+    </ul>
+</section>
+
+
+
+{% include 'includes/customer-foot.html' %}
+
+
+{% endblock %}

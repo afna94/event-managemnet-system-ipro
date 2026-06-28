@@ -1,0 +1,42 @@
+{% load static %}
+
+<footer class="px-5 sm:px-10 py-20 sm:py-30 bg-gray-800">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5 pb-10 border-b-2 border-gray-400">
+        <div class="col-span-1 sm:col-span-2">
+            <h1 class="text-[32px] font-extrabold text-red-600 mb-3"><a href="{% url 'govt:index' %}">FESTICO</a></h1>
+            <p class="text-gray-300 text-[14px] w-[90%]">Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                Dicta ea, quis blanditiis quo facilis laborum architecto expedita laudantium fugit voluptatem modi 
+                autem, quia minima? Tempora, dolor? Distinctio iste laudantium earum.Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                Dicta ea, quis blanditiis quo facilis laborum architecto expedita laudantium fugit voluptatem modi 
+                autem, quia minima? Tempora, dolor? Distinctio iste laudantium earum.
+           </p>
+        </div>
+        <div>
+            <h3 class="text-white text-[22px] mb-5">QUICK LINKS</h3>
+            <ul class="col-span-1">
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'govt:index' %}" class="text-[14px] md:text-[16px] font-bold">HOME</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'govt:project_req' %}" class="text-[14px] md:text-[16px] font-bold">ADD PROJECT</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white text-[22px] mb-5">ACCOUNTS</h3>
+            <ul class="col-span-1">
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'customer:account' %}" class="text-[14px] md:text-[16px] font-bold">CUSTOMER</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'manager:account' %}" class="text-[14px] md:text-[16px] font-bold">ADMIN</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'provider:account' %}" class="text-[14px] md:text-[16px] font-bold">SERVICE PROVIEDR</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'organizer:account' %}" class="text-[14px] md:text-[16px] font-bold">EVENT ORGANISATION</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="{% url 'govt:account' %}" class="text-[14px] md:text-[16px] font-bold">GOVT. ORGANISATION</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white text-[22px] mb-5">SUPPORT</h3>
+            <ul class="col-span-1">
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="#" class="text-[14px] md:text-[16px] font-bold">+91 8899 643 643</a></li>
+                <li class="mb-2 text-gray-300 hover:text-red-600"><a href="#" class="text-[14px] md:text-[16px] font-bold">support@events.com</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <p class="mt-5 text-[14px] text-gray-400">Copyright © 2023 EVENT MANAGEMENT All rights reserved.</p>
+
+</footer>

@@ -1,0 +1,62 @@
+{% extends "base/govt-base.html" %} {% block container %} {% load static %}
+
+
+{% include 'includes/govt-nav.html' %}
+
+<section class="px-5 sm:px-10 bg-gradient-to-r from-gray-700 via-gray-900 to-black min-h-[100vh] flex justify-between items-center flex-wrap">
+    <div class="text-white hidden md:block w-3/6">
+        <h1 class="text-[40px] sm:text-[56px] mb-2 font-bold">ADD A NEW PROJECT</h1>
+    </div>
+    <div class="w-full sm:w-3/6 p-5 sm:p-10">
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="py-2 px-5 bg-white rounded-full mb-5">
+                <input type="text" name="title" placeholder="Enter Title" class="bg-white outline-none w-full text-gray-700">
+            </div>
+            <div class="py-2 px-5 bg-white rounded-full mb-5">
+                <textarea name="description"  placeholder="Enter Description" class="bg-white outline-none w-full text-gray-700"></textarea>
+            </div>
+            <div class="py-2 px-5 bg-white rounded-full mb-5">
+                <p class="text-gray-400">Upload File</p>
+                <input type="file" name="quote" class="bg-white outline-none w-full text-gray-700">
+            </div>
+            <div class="py-2 px-5 bg-white rounded-full mb-5">
+                <p class="text-gray-400 ">End Date</p>
+                <input type="date" id="txtDate" name="end_date" class="bg-white outline-none w-full text-gray-700">
+            </div>
+            <div class="text-center text-white">
+                <button type="submit" class="py-3 px-5 bg-red-500 rounded-full">Add New Project</button>
+            </div>
+        </form>
+        {% if error %}
+        <p class="text-white">{{Message}}</p>
+        {% endif %} 
+    </div>
+</section>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+    $(function(){
+        var dtToday = new Date();
+        
+        var month = dtToday.getMonth() + 1;
+        var day = dtToday.getDate();
+        var year = dtToday.getFullYear();
+        if(month < 10)
+            month = '0' + month.toString();
+        if(day < 10)
+            day = '0' + day.toString();
+        
+        var maxDate = year + '-' + month + '-' + day;
+
+        // or instead:
+        // var maxDate = dtToday.toISOString().substr(0, 10);
+
+        alert(maxDate);
+        $('#txtDate').attr('min', maxDate);
+    });
+</script>
+
+
+{% endblock %}

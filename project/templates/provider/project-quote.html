@@ -1,0 +1,84 @@
+{% extends "base/provider-base.html" %} {% block container %} {% load static %}
+
+
+{% include 'includes/provider-nav.html' %}
+
+    <section class="px-5 sm:px-10 py-14 sm:py-30">
+        <h1 class="text-center text-[32px] font-extrabold">MAKE QUOTATION</h1>
+        <div class="w-[140px] pt-3 border-b-2 m-auto border-gray-700 mb-10 sm:mb-14"></div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+            <li class="bg-gray-200 shadow-md rounded-xl p-3 sm:p-5">
+                <h3 class="my-3 text-center text-[16px] font-bold text-gray-800">{{project.title}}</h3>
+                <h3 class="my-3 text-center text-red-500 text-[16px] font-bold">Expiry: {{project.end_date}}</h3>
+                <p class="my-3 text-center text-[12px] font-semibold text-gray-400">
+                    {{project.description}}
+                </p>
+                <div class="text-center mb-5">
+                    <a href="{{project.quote.url}}" class="bg-red-500 py-2 px-4 rounded-2xl text-white font-semibold text-[12px]">DOWNLOAD QUOTE</a>
+                </div>
+            </li>
+            {% if myquote %}
+            <li class="bg-gray-200 shadow-md rounded-xl p-3 sm:p-5 col-span-3">
+                <h3 class="my-3 text-[16px] font-bold text-gray-800">MY QUOTATION</h3>
+                <ul>
+                    {% for myquote in myquote %}
+                    <li class="p-3 bg-slate-300 rounded-md mb-3">
+                        <h3 class="my-3 text-[16px] font-bold text-gray-800">{{myquote.title}}</h3>
+                        <p class="my-3 text-[14px] font-semibold text-gray-600">
+                            {{myquote.description}}
+                        </p>
+                        <h3 class="my-3 text-[18px] font-bold text-gray-800">AMOUNT: ₹ {{myquote.amount}}</h3>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% else %}
+            <li class="bg-gray-200 col-span-3 shadow-md rounded-xl p-3 sm:p-5">
+                <h3 class="my-3 text-[16px] font-bold text-gray-800">MAKE QUOTATION</h3>
+                <form action="" method="post" enctype="multipart/form-data">
+                    {% csrf_token%}
+                    <div class="mb-5">
+                        <input type="text" placeholder="Title" name="title"  class="border-gray-600 outline-none border-2 py-1 px-5 w-full rounded-lg" id="">
+                    </div>
+                    <div class="mb-5">
+                        <input type="text" placeholder="Description" name="description"  class="border-gray-600 outline-none border-2 py-1 px-5 w-full rounded-lg" id="">
+                    </div>
+                    <div class="mb-5">
+                        <input type="number" placeholder="Amount" name="amount"  class="border-gray-600 outline-none border-2 py-1 px-5 w-full rounded-lg" id="">
+                    </div>
+                    <div class="mb-5">
+                        <p>Upload Quote File</p>
+                        <input type="file" name="quote"  class="border-gray-600 outline-none border-2 py-1 px-5 w-full rounded-lg" id="">
+                    </div>
+                    <div>
+                        <input type="submit" class="bg-red-500 py-2 px-4 rounded-2xl text-white font-semibold text-[12px]" value="SEND QUOTE">
+                    </div>
+                </form>
+    
+            </li>
+            {% endif %}
+            <li class="col-span-1">
+
+            </li>
+            <li class="bg-gray-200 shadow-md rounded-xl p-3 sm:p-5 col-span-3">
+                <h3 class="my-3 text-[16px] font-bold text-gray-800">ALL QUOTATIONS</h3>
+                <ul>
+                    {% for quotation in quotations %}
+                    <li class="p-3 bg-slate-300 rounded-md mb-3">
+                        <h3 class="my-3 text-[16px] font-bold text-gray-800">{{quotation.title}}</h3>
+                        <p class="my-3 text-[14px] font-semibold text-gray-600">
+                            {{quotation.description}}
+                        </p>
+                        <h3 class="my-3 text-[18px] font-bold text-gray-800">AMOUNT: ₹ {{quotation.amount}}</h3>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+
+{% include 'includes/provider-foot.html' %}
+
+
+{% endblock %}

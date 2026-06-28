@@ -1,0 +1,67 @@
+{% extends "base/admin-base.html" %} {% block container %} {% load static %}
+
+
+{% include 'includes/manager-nav.html' %}
+
+
+    <!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="content-body">
+
+            <div class="container-fluid mt-3">
+                <div class="row">
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card " style=" background-image: linear-gradient(135deg, #ed2c2c 10%, #5961F9 100%);">
+                            <div class="card-body">
+                                <h3 class="card-title text-white">EVENTS</h3>
+                                <div class="d-inline-block">
+                                    <h2 class="text-white">{{events}}</h2>
+                                </div>
+                                <span class="float-right display-6 "><i class="fa fa-calendar "  style="color: #ffffff;"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card gradient-6" >
+                            <div class="card-body">
+                                <h3 class="card-title text-white">PROJECTS</h3>
+                                <div class="d-inline-block">
+                                    <h2 class="text-white">{{projects}}</h2>
+                                </div>
+                                <span class="float-right display-5 "><i class="fa fa-tasks"  style="color: #ffffff;"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card " style=" background-image: linear-gradient(135deg, #ed2c2c 10%, #5961F9 100%);">
+                            <div class="card-body">
+                                <h3 class="card-title text-white">PROGRAMS</h3>
+                                <div class="d-inline-block">
+                                    <h2 class="text-white">{{programs}}</h2>
+                                </div>
+                                <span class="float-right display-6 "><i class="fa fa-play-circle" style="color: #ffffff;"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="card gradient-4">
+                            <div class="card-body">
+                                <h3 class="card-title text-white">USERS</h3>
+                                <div class="d-inline-block">
+                                    <h2 class="text-white">{{users}}</h2>
+                                </div>
+                                <span class="float-right display-5 "><i class="fa fa-users" style="color: #ffffff;" ></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- #/ container -->
+        </div>
+        <!--**********************************
+            Content body end
+        ***********************************-->
+
+    {% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base/customer-base.html" %} {% block container %} {% load static %}
+
+    <section class="px-5 sm:px-10 bg-gradient-to-r from-gray-700 via-gray-900 to-black min-h-[100vh] flex justify-between items-center flex-wrap">
+        <div class="text-white hidden md:block w-3/6">
+            <h1 class="text-[40px] sm:text-[56px] mb-2 font-bold">LOGIN HERE</h1>
+            <h1 class="text-[40px] sm:text-[56px] mb-2 font-bold text-red-500 ">TO BOOK TICKETS</h1>
+        </div>
+        <div class="w-full sm:w-3/6 p-5 sm:p-10">
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="text" name="username" placeholder="Enter Username" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="password" name="password" placeholder="Enter Password" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <p class="text-white mb-10 text-[16px]">
+                    Don't have an account? <a href="{% url 'customer:register'  %}" class="text-red-500 mr-4">Create Account</a>
+                </p>
+                <div class="text-center text-white">
+                    <button type="submit" class="py-3 px-5 bg-red-500 rounded-full">LOGIN NOW</button>
+                </div>
+                {% if error %}
+                <p class="text-white mb-10 text-[16px]">
+                    {{message}}
+                </p>
+                {% endif %}
+               
+            </form>
+             
+        </div>
+        <div class="mt-5">
+            <p class="text-white mb-3 mt-5 text-[16px] text-center">
+
+                <a href="{% url 'manager:login' %}" class="text-light mx-5">ADMIN LOGIN <span class="text-red-500">Login</span></a>
+                <a href="{% url 'provider:login' %}" class="text-light mx-5">PROVIDER LOGIN<span class="text-red-500"> Login</span> </a>
+        
+                <a href="{% url 'organizer:login' %}" class="text-light mx-5">  ORGANIZER LOGIN<span class="text-red-500"> Login</span></a>
+
+                <a href="{% url 'govt:login' %}" class="text-light mx-5"> GOVT. LOGIN<span class="text-red-500"> Login</span></a>
+            </p>
+        </div>
+    </section>
+    
+
+
+
+    
+
+    
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base/govt-base.html" %} {% block container %} {% load static %}
+
+
+    <section class="px-5 sm:px-10 bg-gradient-to-r from-gray-700 via-gray-900 to-black min-h-[100vh] flex justify-between items-center flex-wrap">
+        <div class="text-white hidden md:block w-3/6">
+            <h1 class="text-[40px] sm:text-[56px] mb-2 font-bold">SIGNUP</h1>
+            <h1 class="text-[40px] sm:text-[56px] mb-2 font-bold text-red-500 ">GOVT. ORGANISATION</h1>
+        </div>
+        <div class="w-full sm:w-3/6 p-5 sm:p-10">
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="text" name="first_name" placeholder="Enter Full Name" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="text" name="username"  placeholder="Enter Username" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="text" minlength="10" maxlength="10" placeholder="Enter Mobile" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="email" name="email"  placeholder="Enter Email" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="password" name="password" minlength="8" placeholder="Enter Password" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <p class="text-white ml-5 mb-1">Upload File</p>
+                <div class="py-2 px-5 bg-white rounded-full mb-5">
+                    <input type="file" name="file" class="bg-white outline-none w-full text-gray-700">
+                </div>
+                <p class="text-white mb-10 text-[16px]">
+                    Already have an account? <a href="{% url 'govt:login' %}" class="text-red-500 mr-4">Login Now</a>
+                </p>
+                <div class="text-center text-white">
+                    <button type="submit" class="py-3 px-5 bg-red-500 rounded-full">Create Account</button>
+                </div>
+                {% if error %}
+                <p class="text-center text-red-500 mt-4">
+                    {{message}}
+                </p>
+                {% endif %}
+            </form>
+        </div>
+    </section>
+
+    
+    {% endblock %}
